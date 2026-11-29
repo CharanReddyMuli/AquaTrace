@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {classify,qs} from './api';
+describe('classification',()=>{it('does not invent thresholds',()=>expect(classify(400).label).toBe('Unclassified'));it('assigns boundary to next level',()=>expect(classify(20,[10,20,30,40]).label).toBe('Normal'));it('supports missing readings',()=>expect(classify(null,[10,20,30,40]).label).toBe('Unclassified'));it('encodes query values',()=>expect(qs({search:'a & b'})).toBe('?search=a+%26+b'));});

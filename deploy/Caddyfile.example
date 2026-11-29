@@ -1,0 +1,5 @@
+# Install Caddy on host; replace domain, point DNS, open 80/443.
+monitor.example.com {
+    reverse_proxy 127.0.0.1:8080
+    header Strict-Transport-Security "max-age=31536000"
+}
